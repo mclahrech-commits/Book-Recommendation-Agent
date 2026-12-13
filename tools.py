@@ -11,7 +11,6 @@ def search_books(author=None, title_contains=None, min_rating=None,
                  sort_by="average_rating", limit=5):
     r = df.copy()
 
-    # نستبعد المجموعات الكاملة من النتائج
     r = r[~r["title"].str.contains(BOX_WORDS, case=False, regex=True)]
 
     if author:
